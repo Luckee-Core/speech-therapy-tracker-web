@@ -52,9 +52,9 @@ export const FeedTodayStats = () => {
           )}
         </p>
       </div>
-      {todayRow?.isImplicitReset && (
+      {todayRow?.isCounterWrap && (
         <p className={styles.warning}>
-          Total fed is lower than yesterday without a reset flag. Calories used today’s pump total.
+          Pump total wrapped at 10,000 mL. Since prior is the volume up to the cap plus today’s reading.
         </p>
       )}
     </div>

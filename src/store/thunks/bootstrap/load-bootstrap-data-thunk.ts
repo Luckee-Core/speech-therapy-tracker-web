@@ -1,5 +1,7 @@
 import { getAllFeedFormulas } from '@/api/feed-formulas';
 import { getAllFeedLogs } from '@/api/feed-logs';
+import { getAllPhysicalTherapyExercises } from '@/api/physical-therapy-exercises';
+import { getAllPhysicalTherapySets } from '@/api/physical-therapy-sets';
 import { getAllSpeechTherapyConsumption } from '@/api/speech-therapy-consumption';
 import { getAllTherapyExerciseImportAiExchanges } from '@/api/therapy-exercise-import-ai-exchanges';
 import { getAllTherapyExerciseLogs } from '@/api/therapy-exercise-logs';
@@ -7,6 +9,8 @@ import { getAllTherapyExercises } from '@/api/therapy-exercises';
 import {
   FeedFormulasActions,
   FeedLogsActions,
+  PhysicalTherapyExercisesActions,
+  PhysicalTherapySetsActions,
   SpeechTherapyConsumptionActions,
   TherapyExerciseImportAiExchangesActions,
   TherapyExerciseLogsActions,
@@ -26,6 +30,8 @@ export const loadBootstrapDataThunk =
       speechTherapyConsumption,
       feedFormulas,
       feedLogs,
+      physicalTherapyExercises,
+      physicalTherapySets,
       therapyExerciseImportAiExchanges,
     ] = await Promise.all([
       getAllTherapyExercises(),
@@ -33,6 +39,8 @@ export const loadBootstrapDataThunk =
       getAllSpeechTherapyConsumption(),
       getAllFeedFormulas(),
       getAllFeedLogs(),
+      getAllPhysicalTherapyExercises(),
+      getAllPhysicalTherapySets(),
       getAllTherapyExerciseImportAiExchanges(),
     ]);
 
@@ -82,6 +90,26 @@ export const loadBootstrapDataThunk =
       dispatch(
         FeedLogsActions.setFeedLogs(
           Object.fromEntries(feedLogs.data.map((row) => [row.id, row])),
+        ),
+      );
+    } else {
+      status = 400;
+    }
+
+    if (physicalTherapyExercises.ok) {
+      dispatch(
+        PhysicalTherapyExercisesActions.setPhysicalTherapyExercises(
+          Object.fromEntries(physicalTherapyExercises.data.map((row) => [row.id, row])),
+        ),
+      );
+    } else {
+      status = 400;
+    }
+
+    if (physicalTherapySets.ok) {
+      dispatch(
+        PhysicalTherapySetsActions.setPhysicalTherapySets(
+          Object.fromEntries(physicalTherapySets.data.map((row) => [row.id, row])),
         ),
       );
     } else {

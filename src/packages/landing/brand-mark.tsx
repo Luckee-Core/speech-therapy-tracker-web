@@ -6,7 +6,7 @@ import { LANDING_BRAND_NAME } from './content/landing-content';
 export const LandingBrandMark = () => {
   return (
     <a href="#top" className={styles.root}>
-      <span className={styles.logo}>S</span>
+      <span className={styles.logo}>M</span>
       <span className={styles.name}>{LANDING_BRAND_NAME}</span>
     </a>
   );

@@ -1,6 +1,7 @@
 import {
   DASHBOARD_PATH,
   DOCS_PATH,
+  PHYSICAL_THERAPY_PATH,
   SPEECH_THERAPY_CONSUMPTION_PATH,
   SPEECH_THERAPY_PATH,
   TUBE_FEED_PATH,
@@ -31,6 +32,7 @@ export const getSidebarSections = (): SidebarSection[] => [
   {
     title: 'Therapy',
     links: [
+      { name: 'Physical therapy', href: PHYSICAL_THERAPY_PATH },
       { name: 'Speech therapy', href: SPEECH_THERAPY_PATH },
       { name: 'Ice cubes', href: SPEECH_THERAPY_CONSUMPTION_PATH },
     ],

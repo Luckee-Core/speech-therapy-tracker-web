@@ -11,6 +11,10 @@ export {
   feedFormulasBuilderReducer,
 } from './feed-formulas-builder';
 export {
+  PhysicalTherapyExercisesBuilderActions,
+  physicalTherapyExercisesBuilderReducer,
+} from './physical-therapy-exercises-builder';
+export {
   FeedLogsBuilderActions,
   feedLogsBuilderReducer,
 } from './feed-logs-builder';

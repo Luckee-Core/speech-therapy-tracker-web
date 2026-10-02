@@ -13,7 +13,7 @@ export const Sidebar = () => {
     <aside className={styles.aside}>
       <div className={styles.brand}>
         <Link href={LANDING_PATH} className={styles.brandTitle}>
-          Speech therapy
+          My Therapy
         </Link>
       </div>
       <nav className={styles.nav}>

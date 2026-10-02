@@ -2,6 +2,7 @@ export const LANDING_PATH = '/';
 export const HOME_PATH = '/dashboard';
 export const DASHBOARD_PATH = '/dashboard';
 
+export const PHYSICAL_THERAPY_PATH = '/physical-therapy';
 export const SPEECH_THERAPY_PATH = '/speech-therapy';
 export const SPEECH_THERAPY_EXERCISE_DETAIL_PAGE_PATH = '/speech-therapy-exercise-detail-page';
 export const SPEECH_THERAPY_CONSUMPTION_PATH = '/speech-therapy-consumption';

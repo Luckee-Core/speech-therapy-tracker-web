@@ -22,7 +22,7 @@ export const FeedHistoryRow = ({ row, busy, onDelete }: Props) => {
       <td className={styles.td}>
         {formatFeedVolume(row.volumeMl)}
         {row.log.pump_reset ? ' (reset)' : ''}
-        {row.isImplicitReset ? ' (reset inferred)' : ''}
+        {row.isCounterWrap ? ' (wrapped at 10,000)' : ''}
       </td>
       <td className={styles.td}>{formatFeedCalories(row.calories)}</td>
       <td className={styles.tdActions}>

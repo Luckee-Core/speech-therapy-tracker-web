@@ -73,6 +73,18 @@ export default function ApiDocsPage() {
         </p>
       </section>
 
+      <section className={styles.section} id="physical-therapy">
+        <h2 className={styles.h2}>GET/POST /api/data/physical-therapy-exercises</h2>
+        <p className={styles.p}>
+          Physical therapy catalog. <code className={styles.code}>PATCH</code> and{' '}
+          <code className={styles.code}>DELETE</code> use <code className={styles.code}>/:id</code>.
+          Sets live at <code className={styles.code}>/api/data/physical-therapy-sets</code> (
+          <code className={styles.code}>GET/POST</code>, plus <code className={styles.code}>PATCH</code>{' '}
+          and <code className={styles.code}>DELETE</code> on <code className={styles.code}>/:id</code>
+          ). Each set stores reps and weight in pounds.
+        </p>
+      </section>
+
       <section className={styles.section} id="formulas">
         <h2 className={styles.h2}>GET/POST /api/data/feed-formulas</h2>
         <p className={styles.p}>

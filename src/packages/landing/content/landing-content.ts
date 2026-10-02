@@ -13,22 +13,22 @@ export const DOCS_URL = process.env.NEXT_PUBLIC_DOCS_URL ?? '/docs';
 export const THT_URL =
   process.env.NEXT_PUBLIC_THT_URL ?? 'https://www.trouthousetech.com';
 
-export const LANDING_BRAND_NAME = 'Speech Therapy Tracker';
+export const LANDING_BRAND_NAME = 'My Therapy';
 
 export const LANDING_HERO_KICKER = 'OPEN SOURCE · LOCAL ONLY · LOOPBACK';
 
 export const LANDING_HERO_HEADLINE = 'Stop guessing leftover feed and homework.';
 
 export const LANDING_HERO_HEADLINE_ACCENT =
-  'Peg-tube, speech exercises, and ice cubes from one dashboard.';
+  'Physical therapy sets, speech exercises, peg-tube, and ice cubes from one dashboard.';
 
 export const LANDING_HERO_SUB =
   'I built this to log Compleat leftovers, daily speech homework, and ice-cube counts without a vendor portal. Next.js talks to a local Express API on 127.0.0.1:3011. Postgres stays on this machine. No auth — loopback only.';
 
 export const LANDING_HERO_STATS = [
-  { h: 'Tube feed', s: 'Pump snapshots, leftover mL, calories' },
+  { h: 'Physical therapy', s: 'Exercises with reps and weight per set' },
   { h: 'Speech therapy', s: 'Homework catalog and today’s reps' },
-  { h: 'Ice cubes', s: 'Daily counts on the same local DB' },
+  { h: 'Tube feed', s: 'Pump snapshots, leftover mL, calories' },
 ] as const;
 
 export const LANDING_NAV_LINKS = [

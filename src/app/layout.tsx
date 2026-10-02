@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Speech Therapy Tracker",
-  description: "Peg-tube, speech exercises, and ice-cube tracking",
+  title: "My Therapy",
+  description: "Physical therapy sets, speech homework, tube feed, and ice-cube tracking",
 };
 
 export default function RootLayout({

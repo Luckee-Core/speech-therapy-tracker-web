@@ -8,7 +8,7 @@ export type FeedDayRow = {
   formulaLabel: string;
   volumeMl: number;
   calories: number | null;
-  isImplicitReset: boolean;
+  isCounterWrap: boolean;
 };
 
 /**
@@ -34,7 +34,7 @@ export const buildFeedDayRows = (
       formulaLabel,
       volumeMl: volume.volumeMl,
       calories: computeFeedCalories(volume.volumeMl, caloriesPer1000Ml),
-      isImplicitReset: volume.isImplicitReset,
+      isCounterWrap: volume.isCounterWrap,
     };
   });
 

@@ -22,6 +22,9 @@ export {
   EMPTY_THERAPY_EXERCISE,
   THERAPY_TRACKING_KIND_LABELS,
 } from './therapy-exercise';
+export type { PhysicalTherapyExercise } from './physical-therapy-exercise';
+export { EMPTY_PHYSICAL_THERAPY_EXERCISE } from './physical-therapy-exercise';
+export type { PhysicalTherapySet } from './physical-therapy-set';
 export type { FeedFormula } from './feed-formula';
 export { EMPTY_FEED_FORMULA } from './feed-formula';
 export type { FeedLog } from './feed-log';

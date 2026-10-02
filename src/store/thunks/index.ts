@@ -3,5 +3,7 @@ export * from './therapy-exercises';
 export * from './therapy-exercise-logs';
 export * from './therapy-exercise-imports';
 export * from './feed-formulas';
+export * from './physical-therapy-exercises';
+export * from './physical-therapy-sets';
 export * from './feed-logs';
 export * from './speech-therapy-consumption';
