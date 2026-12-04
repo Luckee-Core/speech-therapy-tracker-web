@@ -4,10 +4,11 @@ Local Next.js UI for peg-tube consumption, speech exercises, and ice-cube counts
 
 | App | Port |
 |-----|------|
+| Storage (owns Postgres) | `127.0.0.1:3080` |
 | Express | `127.0.0.1:3011` |
 | Web | `127.0.0.1:3010` |
 
-Companion API: [speech-therapy-tracker-express-server](https://github.com/Luckee-Core/speech-therapy-tracker-express-server).
+Companion API: [speech-therapy-tracker-express-server](https://github.com/Luckee-Core/speech-therapy-tracker-express-server). Storage (owns Postgres `speech_therapy_tracker`): [speech-therapy-tracker-storage-express-server](https://github.com/Luckee-Core/speech-therapy-tracker-storage-express-server).
 
 - License: [LICENSE](./LICENSE)
 - Security: [SECURITY.md](./SECURITY.md)
@@ -20,14 +21,20 @@ Companion API: [speech-therapy-tracker-express-server](https://github.com/Luckee
 ```bash
 git clone https://github.com/Luckee-Core/speech-therapy-tracker-web.git
 git clone https://github.com/Luckee-Core/speech-therapy-tracker-express-server.git
+git clone https://github.com/Luckee-Core/speech-therapy-tracker-storage-express-server.git
 
-# terminal 1 — API
+# terminal 1 — storage (owns Postgres speech_therapy_tracker)
+cd speech-therapy-tracker-storage-express-server
+createdb speech_therapy_tracker
+cp .env.example .env   # DATABASE_URL, STORAGE_DISPATCHER_SECRET=<any long random string>
+npm install && npm run db:apply-migrations && npm run dev
+
+# terminal 2 — API (no database)
 cd speech-therapy-tracker-express-server
-cp .env.example .env
-# set DATABASE_URL, then: psql "$DATABASE_URL" -f migrations/setup.sql
+cp .env.example .env   # CANONICAL_DATA_ACCESS_MODE=direct, STORAGE_URL=http://127.0.0.1:3080, STORAGE_SECRET=<same secret>
 npm install && npm run dev
 
-# terminal 2 — UI
+# terminal 3 — UI
 cd speech-therapy-tracker-web
 npm install
 cp .env.example .env.local   # NEXT_PUBLIC_API_URL=http://127.0.0.1:3011
@@ -47,7 +54,7 @@ Open http://127.0.0.1:3010 for the marketing landing. Dashboard: `/dashboard`. D
 
 ## Postgres
 
-The Express API owns `DATABASE_URL`. Point it at the same local Postgres database My Health uses (`my_health`), then apply `migrations/setup.sql`.
+The storage server owns the **`speech_therapy_tracker`** database; the Express API has no database and calls storage. This is a **separate database from My Health's `my_health`** — never point them at the same one. My Health reads today's exercises and tube feed read-only through the API's GET routes.
 
 ## Stack
 

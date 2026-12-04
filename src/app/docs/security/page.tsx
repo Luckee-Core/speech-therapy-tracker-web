@@ -45,7 +45,7 @@ export default function SecurityPage() {
             </tr>
             <tr>
               <td className={styles.td}>Postgres</td>
-              <td className={styles.td}>Local DATABASE_URL; treat rows as private health data</td>
+              <td className={styles.td}>Owned by the storage server (speech_therapy_tracker); treat rows as private health data</td>
             </tr>
             <tr>
               <td className={styles.td}>Auth</td>
@@ -77,7 +77,7 @@ export default function SecurityPage() {
         <h2 className={styles.h2}>Do not</h2>
         <ul className={styles.ul}>
           <li className={styles.li}>Port-forward 3011 or bind Express to 0.0.0.0 without adding auth</li>
-          <li className={styles.li}>Put DATABASE_URL or ANTHROPIC_API_KEY in NEXT_PUBLIC_* variables</li>
+          <li className={styles.li}>Put ANTHROPIC_API_KEY or storage secrets in NEXT_PUBLIC_* variables</li>
           <li className={styles.li}>Treat this as a hosted EHR without adding authentication</li>
         </ul>
       </section>

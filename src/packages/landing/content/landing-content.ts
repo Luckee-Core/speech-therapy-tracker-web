@@ -118,7 +118,7 @@ export const LANDING_OPEN_SOURCE_HEADING = 'Next.js front end,';
 export const LANDING_OPEN_SOURCE_HEADING_ACCENT = 'Express on localhost.';
 
 export const LANDING_OPEN_SOURCE_LEAD =
-  'Clone both, point NEXT_PUBLIC_API_URL at 127.0.0.1:3011, run locally. No auth — loopback only. Postgres via DATABASE_URL on Express.';
+  'Clone all three, point NEXT_PUBLIC_API_URL at 127.0.0.1:3011, run locally. No auth — loopback only. Postgres is owned by the storage server; Express has no database.';
 
 export const LANDING_REPOS = [
   {

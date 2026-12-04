@@ -7,7 +7,7 @@ import { docsArticleStyles as styles } from '@/packages/docs';
 export const metadata: Metadata = {
   title: 'Getting started — Speech Therapy Tracker',
   description:
-    'Run Speech Therapy Tracker locally: clone both repos, start Express on 3011, web on 3010, apply Postgres schema.',
+    'Run Speech Therapy Tracker locally: clone three repos, start storage, then Express on 3011, then web on 3010.',
 };
 
 export default function GettingStartedPage() {
@@ -16,8 +16,8 @@ export default function GettingStartedPage() {
       <h1 className={styles.h1}>Getting started</h1>
       <p className={styles.lead}>
         Speech Therapy Tracker is a <strong>self-hosted dashboard</strong> for tube feed, speech
-        exercises, and ice-cube counts. Clone both repositories, apply Postgres schema, run Express
-        first, then the Next.js app.
+        exercises, and ice-cube counts. Clone three repositories, start the storage server (it owns
+        Postgres), then Express, then the Next.js app.
       </p>
 
       <section className={styles.section}>
@@ -62,7 +62,7 @@ export default function GettingStartedPage() {
             </tr>
             <tr>
               <td className={styles.td}>Database</td>
-              <td className={styles.td}>Postgres via Express <code className={styles.code}>DATABASE_URL</code></td>
+              <td className={styles.td}>Postgres <code className={styles.code}>speech_therapy_tracker</code>, owned by the storage server</td>
             </tr>
           </tbody>
         </table>
@@ -71,28 +71,26 @@ export default function GettingStartedPage() {
       <section className={styles.section}>
         <h2 className={styles.h2}>Clone</h2>
         <pre className={styles.codeBlock}>{`git clone ${GITHUB_WEB_URL}.git
-git clone ${GITHUB_API_URL}.git`}</pre>
+git clone ${GITHUB_API_URL}.git
+git clone https://github.com/Luckee-Core/speech-therapy-tracker-storage-express-server.git`}</pre>
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.h2}>Postgres</h2>
+        <h2 className={styles.h2}>Storage + Postgres</h2>
         <ol className={styles.ol}>
           <li className={styles.li}>
-            Use the same local Postgres database as My Health (
-            <code className={styles.code}>my_health</code>).
+            <code className={styles.code}>createdb speech_therapy_tracker</code> (its own database, separate from
+            My Health&apos;s <code className={styles.code}>my_health</code>).
           </li>
           <li className={styles.li}>
-            Set <code className={styles.code}>DATABASE_URL</code> in Express{' '}
-            <code className={styles.code}>.env</code>.
+            In <code className={styles.code}>speech-therapy-tracker-storage-express-server</code>, set{' '}
+            <code className={styles.code}>DATABASE_URL</code> and{' '}
+            <code className={styles.code}>STORAGE_DISPATCHER_SECRET</code> in <code className={styles.code}>.env</code>.
           </li>
           <li className={styles.li}>
-            <code className={styles.code}>{`psql "$DATABASE_URL" -f migrations/setup.sql`}</code>
+            <code className={styles.code}>npm install && npm run db:apply-migrations && npm run dev</code> (port 3080)
           </li>
         </ol>
-        <p className={styles.p}>
-          The script is <code className={styles.code}>IF NOT EXISTS</code>, so it is safe to re-run
-          on the existing My Health <code className={styles.code}>my_health</code> database.
-        </p>
       </section>
 
       <section className={styles.section}>
@@ -102,7 +100,10 @@ git clone ${GITHUB_API_URL}.git`}</pre>
             <code className={styles.code}>cd speech-therapy-tracker-express-server</code>
           </li>
           <li className={styles.li}>
-            <code className={styles.code}>cp .env.example .env</code>
+            <code className={styles.code}>cp .env.example .env</code> with{' '}
+            <code className={styles.code}>CANONICAL_DATA_ACCESS_MODE=direct</code>,{' '}
+            <code className={styles.code}>STORAGE_URL=http://127.0.0.1:3080</code> and{' '}
+            <code className={styles.code}>STORAGE_SECRET</code> (same secret as storage)
           </li>
           <li className={styles.li}>
             <code className={styles.code}>npm install && npm run dev</code>

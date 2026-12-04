@@ -38,11 +38,11 @@ This project is a **local-only** Next.js UI for speech exercises, ice-cube count
 
 ## Threat model (web)
 
-- Only `NEXT_PUBLIC_*` variables are embedded in the browser bundle. Never put `DATABASE_URL` or `ANTHROPIC_API_KEY` in this client.
+- Only `NEXT_PUBLIC_*` variables are embedded in the browser bundle. Never put `ANTHROPIC_API_KEY`, `STORAGE_SECRET` or `DISPATCHER_GATE_SECRET` in this client.
 - Deploying this app to the public internet without authentication on the API is **not recommended**.
 
 ## Best practices for operators
 
 1. Keep Express on `127.0.0.1`. Do not port-forward 3011.
-2. Treat the local Postgres database as private health data.
+2. Treat the `speech_therapy_tracker` database (owned by the storage server) as private health data.
 3. Use HTTPS and restrict CORS if you ever expose the API beyond localhost (not supported in OSS v1).
